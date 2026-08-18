@@ -1,0 +1,6 @@
+{
+  "admin": "$pbkdf2-sha256$29000$ihHC.L93DuH8n7PWOucc4w$VCL.YyyDDHFJsACpgbPWwNXYjVFAi/kmfP/3heklG70",
+  "testuser1": "$pbkdf2-sha256$29000$V0ppzdmbE6JUirHW2nvv/Q$w5V2ia3zpSTaUdQGm6.Wp5aq3c5tPmXA/abgEwoRfhw",
+  "testcreate": "$pbkdf2-sha256$29000$OkeIMeZ8T0mp1VqLEcJ4Dw$GKDaosJfuNdMxA3M0txOXYp0V5zLT/mqUAE2X4pTom8",
+  "nam123": "$pbkdf2-sha256$29000$45yzlhICICSkVEpJKWVMCQ$Y70NdhzqbJlKlUJOLyQOnGixIz1qy01On8U1v1kxLQs"
+}

@@ -1,0 +1,241 @@
+.login-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: var(--p-surface-ground);
+  position: relative;
+  overflow: clip; /* clip doesn't create a containing block for fixed children */
+}
+
+.login-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.login-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.12;
+}
+
+.login-orb--1 {
+  width: 400px;
+  height: 400px;
+  top: -10%;
+  right: -5%;
+  background: #3b82f6;
+}
+
+.login-orb--2 {
+  width: 300px;
+  height: 300px;
+  bottom: -5%;
+  left: -5%;
+  background: #8b5cf6;
+}
+
+.login-card-wrapper {
+  width: 100%;
+  max-width: 420px;
+  padding: 0 var(--im-space-md);
+  position: relative;
+  z-index: 1;
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: var(--im-space-xl);
+  text-decoration: none;
+}
+
+.brand-text {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--p-text-color);
+  letter-spacing: -0.02em;
+
+  .accent {
+    background: var(--im-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+.login-card {
+  background: var(--p-surface-card);
+  border: 1px solid var(--p-surface-border);
+  border-radius: var(--im-radius-xl);
+  padding: var(--im-space-xl) var(--im-space-xl) var(--im-space-lg);
+  box-shadow: var(--im-shadow-lg);
+}
+
+h2 {
+  margin: 0 0 4px;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--p-text-color);
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin: 0 0 var(--im-space-lg);
+  font-size: 0.875rem;
+  color: var(--p-text-muted-color);
+  line-height: 1.5;
+}
+
+.login-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  margin-bottom: var(--im-space-md);
+  font-size: 0.85rem;
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: var(--im-radius-md);
+
+  &--warning {
+    color: #f59e0b;
+    background: rgba(245, 158, 11, 0.08);
+    border-color: rgba(245, 158, 11, 0.2);
+  }
+}
+
+.field {
+  margin-bottom: var(--im-space-md);
+
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--p-text-color);
+  }
+
+  input, :host ::ng-deep .p-password {
+    width: 100%;
+  }
+}
+
+.w-full {
+  width: 100%;
+}
+
+.submit-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--im-space-sm);
+}
+
+.hint {
+  margin: var(--im-space-md) 0 0;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--p-text-muted-color);
+  opacity: 0.7;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .login-card {
+    padding: var(--im-space-lg) var(--im-space-md) var(--im-space-md);
+  }
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: fadeIn 0.15s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--p-surface-card);
+  border: 1px solid var(--p-surface-border);
+  border-radius: var(--im-radius-xl);
+  padding: var(--im-space-xl);
+  box-shadow: var(--im-shadow-lg);
+  animation: slideUp 0.2s ease;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(16px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: var(--im-space-lg);
+
+  h2 { margin: 0 0 4px; }
+  .subtitle { margin: 0; }
+}
+
+.modal-close {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: var(--p-surface-ground);
+  border-radius: var(--im-radius-md);
+  cursor: pointer;
+  color: var(--p-text-muted-color);
+  transition: background 0.15s, color 0.15s;
+
+  &:hover {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+  }
+}
+
+.submit-row--full {
+  justify-content: stretch;
+
+  ::ng-deep .p-button,
+  ::ng-deep button.p-button {
+    width: 100% !important;
+  }
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--p-primary-color);
+  cursor: pointer;
+  font-size: inherit;
+  font-family: inherit;
+  padding: 0;
+  text-decoration: underline;
+
+  &:hover { opacity: 0.8; }
+}

@@ -1,0 +1,127 @@
+<div class="upload-container">
+  <!-- Header -->
+  <header class="upload-header im-glass">
+    <div class="header-left">
+      <a routerLink="/" class="brand-link">
+        <svg width="28" height="28" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="48" height="48" rx="12" fill="url(#gradU)" />
+          <path d="M14 24L20 18L26 24L20 30Z" fill="white" opacity="0.9"/>
+          <path d="M22 24L28 18L34 24L28 30Z" fill="white" opacity="0.6"/>
+          <defs>
+            <linearGradient id="gradU" x1="0" y1="0" x2="48" y2="48">
+              <stop stop-color="#3b82f6"/>
+              <stop offset="1" stop-color="#8b5cf6"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="brand-text">intelMesh <span class="accent">AI</span></span>
+      </a>
+    </div>
+    <div class="header-right">
+      <a routerLink="/chat" class="nav-link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Chat
+      </a>
+      <button class="icon-btn" (click)="toggleTheme()" aria-label="Toggle theme">
+        {{ isDark ? '🌙' : '☀️' }}
+      </button>
+      <button class="icon-btn logout-btn" (click)="logout()" aria-label="Logout">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="upload-main">
+    <!-- Upload Card -->
+    <div class="upload-card">
+      <div class="card-header">
+        <div class="card-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>
+        </div>
+        <h2>Expand the Knowledge Base</h2>
+        <p class="card-desc">Upload PDF or text files to add new content. All users benefit from the expanded knowledge instantly.</p>
+      </div>
+
+      <label for="fileInput" class="dropzone" [class.has-file]="selectedFile">
+        <div class="dropzone-content">
+          @if (selectedFile) {
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span class="dropzone-filename">{{ selectedFile.name }}</span>
+            <span class="dropzone-hint">Click to change file</span>
+          } @else {
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span class="dropzone-label">Choose a file</span>
+            <span class="dropzone-hint">.pdf or .txt — up to 20 MB</span>
+          }
+        </div>
+        <input id="fileInput" type="file" accept=".pdf,.txt" (change)="onFileSelected($event)" hidden />
+      </label>
+
+      <button class="upload-btn" (click)="upload()"
+              [disabled]="!selectedFile || uploading()">
+        @if (uploading()) {
+          <span class="upload-spinner"></span>
+          Uploading...
+        } @else {
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+          Upload Document
+        }
+      </button>
+
+      @if (successMsg()) {
+        <div class="msg success">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          {{ successMsg() }}
+        </div>
+      }
+      @if (errorMsg()) {
+        <div class="msg error">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          {{ errorMsg() }}
+        </div>
+      }
+    </div>
+
+    <!-- Documents List -->
+    @if (uploadedDocs().length > 0) {
+      <div class="uploads-list">
+        <h3>Uploaded Documents</h3>
+        <div class="docs-table-wrapper">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Filename</th>
+                <th>Chunks</th>
+                <th>Uploaded</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (doc of uploadedDocs(); track doc.upload_timestamp) {
+                <tr>
+                  <td class="doc-name">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    {{ doc.filename }}
+                  </td>
+                  <td><span class="chunk-badge">{{ doc.num_chunks }}</span></td>
+                  <td class="date-cell">{{ doc.upload_timestamp | date:'medium' }}</td>
+                  <td>
+                    <button class="delete-doc-btn" (click)="deleteDoc(doc.filename)"
+                            [disabled]="deletingDoc() === doc.filename"
+                            title="Remove from knowledge base">
+                      @if (deletingDoc() === doc.filename) {
+                        <span class="upload-spinner" style="width:12px;height:12px"></span>
+                      } @else {
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+                      }
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    }
+  </main>
+</div>

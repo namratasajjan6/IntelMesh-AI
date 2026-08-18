@@ -1,0 +1,30 @@
+[
+  {
+    "source": "user_upload",
+    "filename": "test_upload.txt",
+    "upload_timestamp": "2026-03-29T10:54:18.703159+00:00",
+    "content_hash": "52e0da76341a5d83f5bae0b98f42f6bafad208eb43929530bf91bb099f72a0be",
+    "num_chunks": 1
+  },
+  {
+    "source": "user_upload",
+    "filename": "Operation Manual  For Turning Machine.pdf",
+    "upload_timestamp": "2026-03-29T11:37:54.705934+00:00",
+    "content_hash": "131ddb22ce6164f407d95c7d618ed5edd22e1b339ffc4d48ca6ef8c885fd140f",
+    "num_chunks": 80
+  },
+  {
+    "source": "user_upload",
+    "filename": "test_upload_check.txt",
+    "upload_timestamp": "2026-05-02T07:22:57.695309+00:00",
+    "content_hash": "c4aec32d2cda1a08f0d70ba83f6758ed98d7653d4595857229ffedc2ee10abd4",
+    "num_chunks": 1
+  },
+  {
+    "source": "user_upload",
+    "filename": "CNC and PLC Interface (1).pdf",
+    "upload_timestamp": "2026-05-06T15:31:25.368779+00:00",
+    "content_hash": "9a647fc867426bd107eaec64de6c6de55a0ff0227cfefcf044e2d63e871c2701",
+    "num_chunks": 602
+  }
+]
